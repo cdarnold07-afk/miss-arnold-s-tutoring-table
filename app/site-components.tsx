@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 
 export const links = {
@@ -12,13 +13,18 @@ export const links = {
 
 const navItems = [["About","/about"],["Services","/services"],["How It Works","/approach"],["Locations","/locations"],["For Students","/student-hub"],["Pricing","/pricing"],["FAQ","/faq"]];
 
-export function Brand(){return <Link href="/" className="brand" aria-label="Miss Arnold's Tutoring Table home"><span><strong>Miss Arnold’s</strong><small>Tutoring Table</small></span><svg viewBox="0 0 54 48" aria-hidden="true"><path d="M8 40c12-2 22-12 25-29M19 29c-7 0-11-4-12-9 7-1 12 2 12 9Zm9-9c0-7 4-12 10-14 2 7-1 12-10 14Zm1 13c7-2 13 0 16 5-6 4-12 2-16-5Z"/></svg></Link>}
+export function Brand({inverse=false}:{inverse?:boolean}) {
+  return <Link href="/" className="brand" aria-label="Miss Arnold's Tutoring Table home">
+    <Image src={inverse ? "/miss-arnold-s-tutoring-table/wordmark-cream.svg" : "/miss-arnold-s-tutoring-table/wordmark.svg"}
+      width={1340} height={455} alt="Miss Arnold’s Tutoring Table" priority={!inverse} unoptimized />
+  </Link>
+}
 
 function Navigation({mobile=false}:{mobile?:boolean}){return <nav className={mobile?"mobile-nav":"desktop-nav"} aria-label={mobile?"Mobile navigation":"Main navigation"}>{navItems.map(([label,href])=><Link key={href} href={href}>{label}</Link>)}{mobile&&<Link href="/contact">Contact</Link>}{mobile&&<Link className="button primary" href="/preassessment">Book a Pre-Assessment</Link>}</nav>}
 
 export function Header(){return <><div className="topbar"><span>Now enrolling for reading, math & GED support</span><span>•</span><span>$40 per hour</span></div><header className="site-header"><Brand/><Navigation/><Link className="contact-link" href="/contact">Contact</Link><Link className="button primary header-cta" href="/preassessment">Book a Pre-Assessment</Link><details className="mobile-menu"><summary aria-label="Open navigation"><span></span><span></span><span></span></summary><Navigation mobile/></details></header></>}
 
-export function Footer(){return <footer><div className="footer-main"><Brand/><p>Personalized one-on-one tutoring for learners in Grades 2–7 and adults.</p></div><div><h2>Explore</h2><Link href="/services">Services</Link><Link href="/approach">How It Works</Link><Link href="/pricing">Pricing</Link><Link href="/faq">FAQ</Link></div><div><h2>Current Students</h2><Link href="/student-hub">Student Hub</Link><Link href="/schedule">Book or Reschedule</Link><Link href="/resources">Resources</Link><Link href="/payment">Make a Payment</Link></div><div><h2>Get Started</h2><Link href="/preassessment">Book a Pre-Assessment</Link><Link href="/locations">Locations</Link><Link href="/contact">Contact</Link></div><p className="copyright">© 2026 Miss Arnold’s Tutoring Table. Serving Lexington, West Columbia, and online.</p></footer>}
+export function Footer(){return <footer><div className="footer-main"><Brand inverse/><p>Personalized one-on-one tutoring for learners in Grades 2–7 and adults.</p></div><div><h2>Explore</h2><Link href="/services">Services</Link><Link href="/approach">How It Works</Link><Link href="/pricing">Pricing</Link><Link href="/faq">FAQ</Link></div><div><h2>Current Students</h2><Link href="/student-hub">Student Hub</Link><Link href="/schedule">Book or Reschedule</Link><Link href="/resources">Resources</Link><Link href="/payment">Make a Payment</Link></div><div><h2>Get Started</h2><Link href="/preassessment">Book a Pre-Assessment</Link><Link href="/locations">Locations</Link><Link href="/contact">Contact</Link></div><p className="copyright">© 2026 Miss Arnold’s Tutoring Table. Serving Lexington, West Columbia, and online.</p></footer>}
 
 export function SitePage({children}:{children:React.ReactNode}){return <><Header/><main>{children}</main><Footer/></>}
 export function PageHero({kicker,title,intro,tone="cream"}:{kicker:string,title:string,intro:string,tone?:"cream"|"green"|"coral"}){return <section className={`page-hero ${tone}`}><div><p className="eyebrow">{kicker}</p><h1>{title}</h1><p>{intro}</p></div><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M25 98c31-19 47-45 52-78M50 66c-23-1-34-13-34-30 21-2 34 9 34 30Zm21-28c1-20 13-31 29-34 4 19-7 31-29 34Zm-4 41c20-7 36-2 45 12-16 12-33 7-45-12Z"/></svg></section>}
