@@ -4,11 +4,53 @@ import Link from "next/link";
 import {notFound} from "next/navigation";
 import {CTA,ExternalButton,Icon,links,PageHero,SitePage} from "../site-components";
 
-const pageSlugs=["services","approach","locations","pricing","about","faq","preassessment","student-hub","schedule","resources","payment","contact"] as const;
-const meta:Record<string,[string,string]>={services:["Tutoring Services","Reading, math, GED, adult learning, homework, and homeschool tutoring services."],approach:["How Tutoring Works","Learn how Miss Arnold identifies needs, teaches clearly, guides practice, and builds independence."],locations:["Tutoring Locations","Zoom, Lexington County Main Library, and in-home tutoring in Lexington and West Columbia, SC."],pricing:["Tutoring Pricing & Policies","Clear $45 hourly tutoring rates, payment options, travel fees, and policies."],about:["About Miss Arnold","Meet Claire Arnold, a certified South Carolina educator and reading interventionist."],faq:["Frequently Asked Questions","Answers for parents and adult learners about tutoring, pricing, scheduling, and getting started."],preassessment:["Book a Pre-Assessment","Begin tutoring with an in-person or Zoom pre-assessment."],"student-hub":["Current Student Hub","Zoom, scheduling, practice, payment, and contact links for current students."],schedule:["Book or Reschedule","View available tutoring appointments through Google Calendar."],resources:["Student Resources","Information about assigned practice sheets and Blooket reviews."],payment:["Make a Payment","Pay for tutoring securely through Square."],contact:["Contact Miss Arnold","Get started or ask a question about tutoring support."]};
+const guides: Record<string,string[]> = {
+  "homeschool-tutoring": [
+    "Homeschool Tutoring in South Carolina",
+    "Bring a lesson from your curriculum and a question about where your child gets stuck. I work one-on-one with homeschoolers in grades 2–7, in Lexington and online statewide.",
+    "When the workbook stalls",
+    "If your fourth grader can multiply but freezes on a word problem, we’ll read it aloud, sketch the groups and decide what the numbers mean before calculating.",
+    "Try it at the kitchen table",
+    "Put 24 crackers on a plate. Ask your child to share them equally among four people. Then ask how many bags they could fill with four crackers each. Both answers are six. What does six count each time?",
+    "What to bring",
+    "Choose one page your child finished independently and one that took a lot of help. We’ll compare them and pick a skill to practice alongside your curriculum."
+  ],
+  "reading-tutoring": [
+    "Reading Tutoring in Lexington, SC",
+    "For readers in grades 2–7 who guess at words, read slowly or finish a page and struggle to explain what happened. Meet in person or online across South Carolina.",
+    "Listen for the sticking point",
+    "I’ll listen as your child reads a short passage, then ask for a retelling. If the story makes sense when I read it aloud, we can take a closer look at decoding and fluency.",
+    "Try a word change",
+    "Write boat. Underline oa and say its long O sound together. Change b to c and let your child read coat. Then try goat on their own. Ask what stayed the same.",
+    "From words to meaning",
+    "Read “The goat tugged on my coat, so I dropped the feed bucket.” Ask what fell and why. Have your child point to the words that helped them decide."
+  ],
+  "math-tutoring": [
+    "Math Tutoring in Lexington, SC",
+    "One-on-one math for grades 2–7, from place value to pre-algebra. Bring a problem from school and we’ll find the first step that feels confusing.",
+    "I do",
+    "For 2.4 + 0.35, I draw two dollars and forty cents beside thirty-five cents. We line up dollars with dollars and cents with cents. The sum is $2.75.",
+    "We do",
+    "Your child talks me through 3.6 + 0.25. How many cents are in six tenths of a dollar? Once we see 60 cents, we can add 25 cents to get $3.85.",
+    "You do",
+    "Try 4.7 + 0.45 independently. Before adding, decide whether the answer will pass five dollars. The sum is $5.15. If the estimate and answer disagree, we check place value together."
+  ],
+  "adult-math": [
+    "GED, ASVAB & Adult Math Tutoring in SC",
+    "Prepare for GED math, ASVAB arithmetic or a return to college math with private lessons in Lexington, West Columbia or online across South Carolina.",
+    "Choose a starting point",
+    "Bring a practice question or a course outline. We’ll work through a problem together to see whether the challenge is vocabulary, choosing an operation or doing the calculation.",
+    "Try a percent problem",
+    "A $60 jacket is 15% off. Ten percent is $6. Half of that gives another 5%, or $3. The discount is $9, so the price before tax is $51.",
+    "Check your reasoning",
+    "A tool costs $48 after a 20% discount. What was the original price? The $48 represents 80% of the price. Divide 48 by 0.8 to get $60. Check by taking $12 off $60."
+  ]
+};
+const pageSlugs=["homeschool-tutoring","reading-tutoring","math-tutoring","adult-math","services","approach","locations","pricing","about","faq","preassessment","student-hub","schedule","resources","payment","contact"] as const;
+const meta:Record<string,[string,string]>={...Object.fromEntries(Object.entries(guides).map(([slug,g])=>[slug,[g[0],g[1]] as [string,string]])),services:["Private Tutoring in Lexington & West Columbia, SC","Reading, math, GED, adult learning, homework, and homeschool tutoring services."],approach:["How Tutoring Works","Learn how Miss Arnold identifies needs, teaches clearly, guides practice, and builds independence."],locations:["Online Tutoring in SC & Lexington Area Locations","Zoom, Lexington County Main Library, and in-home tutoring in Lexington and West Columbia, SC."],pricing:["Tutoring Pricing & Policies","Clear $45 hourly tutoring rates, payment options, travel fees, and policies."],about:["About Miss Arnold","Meet Claire Arnold, a certified South Carolina educator and reading interventionist."],faq:["Frequently Asked Questions","Answers for parents and adult learners about tutoring, pricing, scheduling, and getting started."],preassessment:["Book a Pre-Assessment","Begin tutoring with an in-person or Zoom pre-assessment."],"student-hub":["Current Student Hub","Zoom, scheduling, practice, payment, and contact links for current students."],schedule:["Book or Reschedule","View available tutoring appointments through Google Calendar."],resources:["Student Resources","Information about assigned practice sheets and Blooket reviews."],payment:["Make a Payment","Pay for tutoring securely through Square."],contact:["Contact Miss Arnold","Get started or ask a question about tutoring support."]};
 export function generateStaticParams(){return pageSlugs.map(slug=>({slug}))}
 export const dynamicParams=false;
-export async function generateMetadata({params}:{params:Promise<{slug:string}>}):Promise<Metadata>{const {slug}=await params;const item=meta[slug];return item?{title:`${item[0]} | Miss Arnold’s Tutoring Table`,description:item[1]}:{}}
+export async function generateMetadata({params}:{params:Promise<{slug:string}>}):Promise<Metadata>{const {slug}=await params;const item=meta[slug];return item?{title:`${item[0]} | Miss Arnold’s Tutoring Table`,description:item[1],alternates:{canonical:`https://cdarnold07-afk.github.io/miss-arnold-s-tutoring-table/${slug}/`},openGraph:{title:item[0],description:item[1],url:`https://cdarnold07-afk.github.io/miss-arnold-s-tutoring-table/${slug}/`,images:["https://cdarnold07-afk.github.io/miss-arnold-s-tutoring-table/og.png?v=table"]}}:{}}
 
 const serviceCards=[
   ["book","Reading Support","Phonics, decoding, fluency, comprehension, vocabulary, writing, and confidence-building for developing readers."],
@@ -34,7 +76,22 @@ const faqs=[
   ["How does Zoom entry work?","Participants enter the Zoom waiting room and must be admitted by Miss Arnold. Opening the meeting link does not provide automatic entry."],
 ];
 
-function Services(){return <SitePage><PageHero kicker="Personalized support" title="Services built around the learner." intro="Focused one-on-one tutoring for Grades 2–7 and adults—without a one-size-fits-all program."/><section className="card-grid section-wrap">{serviceCards.map(([icon,title,text])=><article key={title}><Icon name={icon}/><h2>{title}</h2><p>{text}</p><Link className="text-link" href="/preassessment">Request support →</Link></article>)}</section><CTA/></SitePage>}
+const details: Record<string,string> = {book:"reading-tutoring",math:"math-tutoring",cap:"adult-math",home:"homeschool-tutoring"};
+function Guide({guide:g}:{guide:string[]}){
+  return <SitePage>
+    <PageHero kicker="Miss Arnold’s Tutoring Table" title={g[0]} intro={g[1]}/>
+    <section className="card-grid section-wrap">{[2,4,6].map(i=>
+      <article key={g[i]}><h2>{g[i]}</h2><p>{g[i+1]}</p></article>
+    )}</section>
+    <section className="section-wrap section-heading">
+      <h2>Where we can meet</h2>
+      <p>Join me on Zoom anywhere in South Carolina, meet at Lexington County Main Library or request an in-home visit in Lexington or West Columbia.</p>
+      <Link className="text-link" href="/pricing">See rates and travel fees →</Link>
+    </section>
+    <CTA/>
+  </SitePage>
+}
+function Services(){return <SitePage><PageHero kicker="Personalized support" title="Services built around the learner." intro="Focused one-on-one tutoring for Grades 2–7 and adults—without a one-size-fits-all program."/><section className="card-grid section-wrap">{serviceCards.map(([icon,title,text])=><article key={title}><Icon name={icon}/><h2>{title}</h2><p>{text}</p>{details[icon]?<Link className="text-link" href={"/"+details[icon]}>Explore {title} →</Link>:<Link className="text-link" href="/preassessment">Request support →</Link>}</article>)}</section><CTA/></SitePage>}
 
 function Approach(){const steps=[["calendar","Book a Pre-Assessment","Choose in-person or Zoom and complete the intake information before the first session."],["check","Understand the Learner","We identify strengths, skill gaps, confidence, goals, and the point where frustration begins."],["book","Teach and Practice","Skills are explained clearly, practiced together, and supported with visuals or hands-on tools when useful."],["person","Build Independence","Support is gradually reduced so the learner can apply skills, explain thinking, and recognize progress."]] as const;return <SitePage><PageHero kicker="What families can expect" title="A clear process from the first session forward." intro="Parents and adult learners always know what we are working on, why it matters, and what comes next." tone="green"/><section className="steps section-wrap">{steps.map(([icon,title,text],i)=><article key={title}><b>{i+1}</b><Icon name={icon}/><div><h2>{title}</h2><p>{text}</p></div></article>)}</section><section className="quote-band"><blockquote>Struggling academically does not mean a learner is incapable. Sometimes the information simply needs to be presented differently.</blockquote><Link className="button cream-button" href="/about">Meet Miss Arnold →</Link></section><CTA/></SitePage>}
 
@@ -58,4 +115,4 @@ function Payment(){return <SitePage><PageHero kicker="Current families" title="M
 
 function Contact(){return <SitePage><PageHero kicker="Let’s connect" title="Questions before you begin?" intro="Choose the option that best matches what you need."/><section className="contact-grid section-wrap"><article><Icon name="person"/><h2>New Families & Learners</h2><p>Complete the intake information and review the service agreement before requesting your first session.</p><Link className="button primary" href="/preassessment">Start Here</Link></article><article><Icon name="calendar"/><h2>Current Students</h2><p>Use the Student Hub for Zoom, scheduling, payments, and resource information.</p><Link className="button green-button" href="/student-hub">Open Student Hub</Link></article><article><Icon name="heart"/><h2>Still Have Questions?</h2><p>The FAQ explains grade levels, pricing, locations, Zoom entry, scheduling, rescheduling, and refunds.</p><Link className="button secondary" href="/faq">Read the FAQ</Link></article></section></SitePage>}
 
-export default async function SlugPage({params}:{params:Promise<{slug:string}>}){const {slug}=await params;const pages:Record<string,React.ReactNode>={services:<Services/>,approach:<Approach/>,locations:<Locations/>,pricing:<Pricing/>,about:<About/>,faq:<FAQ/>,preassessment:<Preassessment/>,"student-hub":<StudentHub/>,schedule:<Schedule/>,resources:<Resources/>,payment:<Payment/>,contact:<Contact/>};return pages[slug]??notFound()}
+export default async function SlugPage({params}:{params:Promise<{slug:string}>}){const {slug}=await params;const pages:Record<string,React.ReactNode>={services:<Services/>,approach:<Approach/>,locations:<Locations/>,pricing:<Pricing/>,about:<About/>,faq:<FAQ/>,preassessment:<Preassessment/>,"student-hub":<StudentHub/>,schedule:<Schedule/>,resources:<Resources/>,payment:<Payment/>,contact:<Contact/>};if(Object.prototype.hasOwnProperty.call(guides,slug)) return <Guide guide={guides[slug]}/>;return pages[slug]??notFound()}
