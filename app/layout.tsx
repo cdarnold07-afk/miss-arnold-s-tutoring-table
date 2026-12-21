@@ -50,7 +50,7 @@ export default function RootLayout({
           logo:"https://cdarnold07-afk.github.io/miss-arnold-s-tutoring-table/wordmark.svg",
           founder:{"@type":"Person",name:"Claire Arnold"},
           knowsAbout:["Reading tutoring","Math tutoring","GED preparation","Adult math education","Dyslexia-aware instruction"],
-          priceRange:"$40 per hour"
+          priceRange:"$45 per hour"
         })}} />
         {children}
       </body>
