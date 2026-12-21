@@ -1,3 +1,4 @@
+import Registration from "./registration";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -22,7 +23,7 @@ export function Brand({inverse=false}:{inverse?:boolean}) {
 
 function Navigation({mobile=false}:{mobile?:boolean}){return <nav className={mobile?"mobile-nav":"desktop-nav"} aria-label={mobile?"Mobile navigation":"Main navigation"}>{navItems.map(([label,href])=><Link key={href} href={href}>{label}</Link>)}{mobile&&<Link href="/contact">Contact</Link>}{mobile&&<Link className="button primary" href="/preassessment">Book a Pre-Assessment</Link>}</nav>}
 
-export function Header(){return <><div className="topbar"><span>Now enrolling for reading, math & GED support</span><span>•</span><span>$45 per hour</span></div><header className="site-header"><Brand/><Navigation/><Link className="contact-link" href="/contact">Contact</Link><Link className="button primary header-cta" href="/preassessment">Book a Pre-Assessment</Link><details className="mobile-menu"><summary aria-label="Open navigation"><span></span><span></span><span></span></summary><Navigation mobile/></details></header></>}
+export function Header(){return <><Registration banner/><header className="site-header"><Brand/><Navigation/><Link className="contact-link" href="/contact">Contact</Link><Link className="button primary header-cta" href="/preassessment">Book a Pre-Assessment</Link><details className="mobile-menu"><summary aria-label="Open navigation"><span></span><span></span><span></span></summary><Navigation mobile/></details></header></>}
 
 export function Footer(){return <footer><div className="footer-main"><Brand inverse/><p>Personalized one-on-one tutoring for learners in Grades 2–7 and adults.</p></div><div><h2>Explore</h2><Link href="/services">Services</Link><Link href="/approach">How It Works</Link><Link href="/pricing">Pricing</Link><Link href="/faq">FAQ</Link></div><div><h2>Current Students</h2><Link href="/student-hub">Student Hub</Link><Link href="/schedule">Book or Reschedule</Link><Link href="/resources">Resources</Link><Link href="/payment">Make a Payment</Link></div><div><h2>Get Started</h2><Link href="/preassessment">Book a Pre-Assessment</Link><Link href="/locations">Locations</Link><Link href="/contact">Contact</Link></div><p className="copyright">© 2026 Miss Arnold’s Tutoring Table. Serving Lexington, West Columbia, and online.</p></footer>}
 
